@@ -4,7 +4,7 @@
  * Plugin Name: CineLink Embeds for JustWatch
  * Plugin URI: https://matthewcsimpson.dev/project/cinelink-embeds-for-justwatch
  * Description: Gutenberg block for embedding JustWatch widgets + global script + CSS enqueue.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Matthew Simpson
  * Author URI: https://matthewcsimpson.dev
  * Text Domain: cinelink-embeds-for-justwatch
@@ -36,6 +36,7 @@ if (!defined('JW_WIDGETS_OPTION_OFFER_LABEL')) define('JW_WIDGETS_OPTION_OFFER_L
 if (!defined('JW_WIDGETS_OPTION_HEADING_TEXT')) define('JW_WIDGETS_OPTION_HEADING_TEXT', 'jw_widgets_heading_text');
 if (!defined('JW_WIDGETS_OPTION_HEADING_LEVEL')) define('JW_WIDGETS_OPTION_HEADING_LEVEL', 'jw_widgets_heading_level');
 if (!defined('JW_WIDGETS_OPTION_SHOW_HEADING')) define('JW_WIDGETS_OPTION_SHOW_HEADING', 'jw_widgets_show_heading');
+if (!defined('JW_WIDGETS_OPTION_HEADING_BOLD')) define('JW_WIDGETS_OPTION_HEADING_BOLD', 'jw_widgets_heading_bold');
 
 if (!defined('JW_WIDGETS_OPTION_HEADING_OUTSIDE_BORDER')) define('JW_WIDGETS_OPTION_HEADING_OUTSIDE_BORDER', 'jw_widgets_heading_outside_border');
 
@@ -116,6 +117,7 @@ add_action('enqueue_block_editor_assets', static function (): void {
     'language' => (string) get_option(JW_WIDGETS_OPTION_LANGUAGE, 'en'),
     'headingText' => (string) get_option(JW_WIDGETS_OPTION_HEADING_TEXT, 'Now streaming on:'),
     'headingLevel' => (string) get_option(JW_WIDGETS_OPTION_HEADING_LEVEL, 'h3'),
+    'headingBold' => (int) get_option(JW_WIDGETS_OPTION_HEADING_BOLD, 0) === 1,
     'showHeading' => (int) get_option(JW_WIDGETS_OPTION_SHOW_HEADING, 1) === 1,
     'headingPosition' => $heading_position,
     'borderEnabled' => (int) get_option(JW_WIDGETS_OPTION_BORDER_ENABLED, 1) === 1,

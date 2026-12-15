@@ -15,6 +15,7 @@ $jw_widgets_options = [
     'jw_widgets_heading_level',
     'jw_widgets_show_heading',
     'jw_widgets_heading_outside_border',
+    'jw_widgets_heading_bold',
     'jw_widgets_border_enabled',
     'jw_widgets_border_colour',
     'jw_widgets_wrapper_margin',

@@ -5,7 +5,7 @@ Tags: justwatch, streaming, movies, tv, gutenberg
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ On plugin uninstall (delete), plugin options are cleaned up from the database.
 
 == Changelog ==
 
+= 1.0.3 =
+* Add a Bold Heading option, site-wide and per block.
+
 = 1.0.2 =
 * Add shortcode support for use with Divi, Elementor, and other page builders.
 
@@ -123,6 +126,9 @@ On plugin uninstall (delete), plugin options are cleaned up from the database.
 * Uninstall cleanup for saved plugin options.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Adds a Bold Heading option.
 
 = 1.0.0 =
 Initial stable release.

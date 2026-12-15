@@ -33,6 +33,7 @@ if (!in_array($jw_widgets_heading_level, ['h2', 'h3', 'h4', 'h5', 'h6', 'p'], tr
 }
 
 $jw_widgets_show_heading = (int) get_option(JW_WIDGETS_OPTION_SHOW_HEADING, 1) === 1;
+$jw_widgets_heading_bold = (int) get_option(JW_WIDGETS_OPTION_HEADING_BOLD, 0) === 1;
 $jw_widgets_show_attribution_link = (int) get_option(JW_WIDGETS_OPTION_SHOW_ATTRIBUTION_LINK, 0) === 1;
 
 // Placement
@@ -143,6 +144,9 @@ if ($jw_widgets_overrides_enabled) {
         }
     }
 
+    if (array_key_exists('overrideHeadingBold', $attributes)) {
+        $jw_widgets_heading_bold = (bool) $attributes['overrideHeadingBold'];
+    }
     if (isset($attributes['overrideHeadingLevel'])) {
         $jw_widgets_override_heading_level = strtolower(trim((string) $attributes['overrideHeadingLevel']));
         if (in_array($jw_widgets_override_heading_level, ['h2', 'h3', 'h4', 'h5', 'h6', 'p'], true)) {
@@ -312,6 +316,9 @@ if ($jw_widgets_border_enabled) {
 
 $jw_widgets_heading_style = ($jw_widgets_label_override_enabled && $jw_widgets_text_colour !== '') ? ('color: ' . $jw_widgets_text_colour . ';') : '';
 $jw_widgets_link_style    = $jw_widgets_heading_style;
+if ($jw_widgets_heading_bold) {
+    $jw_widgets_heading_style .= 'font-weight: 700;';
+}
 $jw_widgets_wrapper_style = '';
 if ($jw_widgets_wrapper_margin_top !== '') {
     $jw_widgets_wrapper_style .= 'margin-top: ' . $jw_widgets_wrapper_margin_top . ';';

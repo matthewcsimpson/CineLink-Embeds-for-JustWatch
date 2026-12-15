@@ -275,6 +275,15 @@ add_action('admin_init', static function (): void {
         'default' => 'h3',
     ]);
 
+    // Bold heading
+    register_setting('jw_widgets_settings', JW_WIDGETS_OPTION_HEADING_BOLD, [
+        'type' => 'boolean',
+        'sanitize_callback' => static function ($value): int {
+            return $value ? 1 : 0;
+        },
+        'default' => 0,
+    ]);
+
     // Heading placement (inside/outside border)
     register_setting('jw_widgets_settings', JW_WIDGETS_OPTION_HEADING_OUTSIDE_BORDER, [
         'type' => 'boolean',
@@ -770,6 +779,27 @@ add_action('admin_init', static function (): void {
         'jw-widgets',
         'jw_widgets_display',
         ['label_for' => 'jw_widgets_heading_level']
+    );
+
+    add_settings_field(
+        'jw_widgets_heading_bold',
+        'Bold Heading',
+        static function (): void {
+            $value = (int) get_option(JW_WIDGETS_OPTION_HEADING_BOLD, 0);
+    ?>
+        <label>
+            <input
+                type="checkbox"
+                id="jw_widgets_heading_bold"
+                name="<?php echo esc_attr(JW_WIDGETS_OPTION_HEADING_BOLD); ?>"
+                value="1"
+                <?php checked(1, $value); ?> />
+            Make the widget heading bold
+        </label>
+    <?php
+        },
+        'jw-widgets',
+        'jw_widgets_display'
     );
 
     add_settings_field(

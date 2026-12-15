@@ -28,6 +28,7 @@ const Edit = ({ attributes, setAttributes }) => {
     showHeading: true,
     headingText: "Now streaming on:",
     headingLevel: "h3",
+    headingBold: false,
     headingPosition: "inside",
     borderEnabled: true,
     borderColour: "#dcdcdc",
@@ -149,6 +150,7 @@ const Edit = ({ attributes, setAttributes }) => {
               overrideShowHeading: !!editorDefaults.showHeading,
               overrideHeadingText: editorDefaults.headingText,
               overrideHeadingLevel: editorDefaults.headingLevel,
+              overrideHeadingBold: !!editorDefaults.headingBold,
               overrideHeadingPosition: editorDefaults.headingPosition,
               overrideBorderEnabled: !!editorDefaults.borderEnabled,
               overrideBorderColour: editorDefaults.borderColour,
@@ -264,6 +266,14 @@ const Edit = ({ attributes, setAttributes }) => {
                 ]}
                 onChange={(value) =>
                   setAttributes({ overrideHeadingLevel: value })
+                }
+              />
+
+              <ToggleControl
+                label="Bold Heading"
+                checked={!!attributes.overrideHeadingBold}
+                onChange={(value) =>
+                  setAttributes({ overrideHeadingBold: value })
                 }
               />
 

@@ -23,6 +23,7 @@
     "overrideShowHeading": { "type": "boolean" },
     "overrideHeadingText": { "type": "string" },
     "overrideHeadingLevel": { "type": "string" },
+    "overrideHeadingBold": { "type": "boolean" },
     "overrideHeadingPosition": { "type": "string" },
     "overrideBorderEnabled": { "type": "boolean" },
     "overrideBorderColour": { "type": "string" },
